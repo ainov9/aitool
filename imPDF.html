@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Images to PDF – Clean & Modern</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <style>
+    :root {
+      --bg: #0f0f1a;
+      --card: #161b2e;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2.8rem 2.2rem;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4),
+                  inset 0 1px 0 rgba(255,255,255,0.04);
+      text-align: center;
+      border: 1px solid rgba(59,130,246,0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #60a5fa, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .file-area {
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 2.5rem 1.5rem;
+      margin: 1.5rem 0 2rem;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      background: rgba(59,130,246,0.04);
+    }
+
+    .file-area:hover,
+    .file-area.dragover {
+      border-color: #60a5fa;
+      background: rgba(59,130,246,0.08);
+      box-shadow: 0 0 20px rgba(59,130,246,0.15);
+    }
+
+    .file-area p {
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      margin: 0.8rem 0;
+    }
+
+    .file-name {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(59,130,246,0.4);
+    }
+
+    .btn:disabled {
+      background: #334155;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    #status {
+      margin-top: 1.4rem;
+      min-height: 1.4em;
+      font-size: 0.98rem;
+      color: var(--text-dim);
+    }
+
+    .success { color: #4ade80 !important; }
+    .error   { color: #f87171 !important; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Images → PDF</h1>
+
+  <label for="images" class="file-area" id="dropZone">
+    <p>Click or drag & drop images here</p>
+    <p>(PNG, JPG, WEBP, GIF…)</p>
+    <div class="file-name" id="fileName"></div>
+  </label>
+
+  <input type="file" id="images" accept="image/*" multiple>
+
+  <button class="btn" id="btn" disabled>Convert to PDF</button>
+
+  <div id="status"></div>
+</div>
+
+<script>
+const { jsPDF } = window.jspdf;
+const btn = document.getElementById('btn');
+const statusEl = document.getElementById('status');
+const fileNameEl = document.getElementById('fileName');
+const dropZone = document.getElementById('dropZone');
+const input = document.getElementById('images');
+
+let selectedFiles = [];
+
+function updateFileCount() {
+  const count = selectedFiles.length;
+  fileNameEl.textContent = count === 0 ? '' : `${count} image${count > 1 ? 's' : ''} selected`;
+  btn.disabled = count === 0;
+}
+
+input.addEventListener('change', e => {
+  selectedFiles = Array.from(e.target.files);
+  updateFileCount();
+});
+
+// Drag & drop support
+dropZone.addEventListener('dragover', e => {
+  e.preventDefault();
+  dropZone.classList.add('dragover');
+});
+
+dropZone.addEventListener('dragleave', () => {
+  dropZone.classList.remove('dragover');
+});
+
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files?.length) {
+    selectedFiles = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+    updateFileCount();
+  }
+});
+
+dropZone.addEventListener('click', () => input.click());
+
+async function convert() {
+  if (!selectedFiles.length) return;
+
+  btn.disabled = true;
+  statusEl.textContent = "Processing images...";
+  statusEl.className = "";
+
+  try {
+    const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+
+    for (let i = 0; i < selectedFiles.length; i++) {
+      statusEl.textContent = `Processing image ${i+1} / ${selectedFiles.length} …`;
+
+      const dataUrl = await readAsDataURL(selectedFiles[i]);
+      const img = await loadImage(dataUrl);
+
+      const orientation = img.width > img.height ? "landscape" : "portrait";
+      if (i > 0) pdf.addPage("a4", orientation);
+
+      const pw = pdf.internal.pageSize.getWidth();
+      const ph = pdf.internal.pageSize.getHeight();
+
+      const scale = Math.min(
+        (pw * 0.98)  / img.width,
+        (ph * 0.94) / img.height,
+        1
+      );
+
+      const w = img.width * scale;
+      const h = img.height * scale;
+
+      const x = (pw - w) / 2;
+      const y = (ph - h) / 2;
+
+      pdf.addImage(dataUrl, 'JPEG', x, y, w, h, undefined, 'FAST');
+    }
+
+    statusEl.textContent = "Success! Downloading…";
+    statusEl.className = "success";
+
+    const today = new Date().toISOString().slice(0,10);
+    pdf.save(`images-${today}.pdf`);
+
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = "Error: " + (err.message || "failed to process");
+    statusEl.className = "error";
+  } finally {
+    btn.disabled = selectedFiles.length === 0;
+  }
+}
+
+function readAsDataURL(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+btn.addEventListener('click', convert);
+</script>
+</body>
+</html>

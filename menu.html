@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Active Menu Underline</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+/* ===== NAV ===== */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+li a {
+  display: inline-block;
+  text-decoration: none;
+  color: #e5e7eb;
+  font-size: 18px;
+  font-weight: bold;
+  position: relative;
+  padding: 5px 0;
+}
+
+li a:hover {
+  color: rgb(71, 240, 85);
+}
+
+li a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: rgb(71, 240, 85);
+}
+
+/* ===== PAGE ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 40px;
+}
+
+main {
+  max-width: 800px;
+  margin: auto;
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px rgba(22, 203, 212, 0.1);
+}
+
+.prpt, .pass, .res , .qr {
+  background: #334155;
+  padding: 20px;
+  border: 1px solid #0f172a;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 15px;
+  background: #3b82f6;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.btn:hover {
+  background: #2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">AI Tool</a></li>
+    <li><a href="CONTACT.html">Careers</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="prpt">
+<pre>
+1. Generate good prompts.
+2. Use prompts to get better AI results.
+
+<a href="prpt.html" class="btn">PROMPT GENERATOR</a>
+</pre>
+  </div>
+
+  <div class="pass">
+<pre>
+1. Generate secure passwords.
+2. Use them safely.
+
+<a href="PASSWORD.html" class="btn">PASSWORD GENERATOR</a>
+</pre>
+  </div>
+
+  <div class="res">
+<pre>
+1. Improve Google research.
+2. Get better results.
+
+<a href="RESEARCH.html" class="btn">RESEARCH GENERATOR</a>
+</pre>
+  </div>
+
+    <div class="qr">
+<pre>
+1. Generate QR codes.
+2. Share links easily.
+
+<a href="QR.html" class="btn">QR CODE GENERATOR</a>
+</pre>
+  </div>
+</main>
+
+<script>
+/* ===== ACTIVE UNDERLINE ===== */
+const links = document.querySelectorAll("nav ul li a");
+const currentPage = location.pathname.split("/").pop();
+
+links.forEach(link => {
+  if (link.getAttribute("href") === currentPage) {
+    link.classList.add("active");
+  }
+
+  link.addEventListener("click", function () {
+    links.forEach(l => l.classList.remove("active"));
+    this.classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
+

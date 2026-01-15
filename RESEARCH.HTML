@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Research Phrase Generator</title>
+<style>
+    /* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* LAYOUT */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.box {
+  flex: 1 1 300px;
+  padding: 20px;
+  background: #f4f4f4;
+  border-radius: 8px;
+}
+
+/* IMAGE RESPONSIVE */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* NAVBAR */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #000;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* TABLET */
+@media (max-width: 900px) {
+  nav ul {
+    justify-content: center;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: #fff;
+    padding: 30px;
+    width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    box-sizing: border-box;
+  }
+  button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+  ul {
+    margin-top: 20px;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+    .dark {
+        background: #121212;
+        color: #ffffff;
+    }
+    .dark .container {
+        background: #1e1e1e;
+        box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+    }
+    .dark button {
+        background: #4dabf7;
+    }
+    .dark button:hover {
+        background: #1e90ff;
+    }
+    .toggle {
+        margin-top:20px;
+        background: #6c757d;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🔍 Research Phrase Generator</h1>
+  <input type="text" id="topic" placeholder="Enter your research topic">
+  <button onclick="generatePhrases()">Generate Phrases</button>
+   <button class="toggle" onclick="toggleMode()">Dark / Light</button>
+  <ul id="result"></ul>
+</div>
+
+<script>
+function generatePhrases() {
+  const topic = document.getElementById("topic").value.trim();
+  const result = document.getElementById("result");
+  result.innerHTML = "";
+
+  if (topic === "") {
+    alert("Please enter a topic");
+    return;
+  }
+
+  const phrases = [
+    `What is ${topic}`,
+    `${topic} definition`,
+    `${topic} advantages and disadvantages`,
+    `${topic} examples`,
+    `${topic} applications`,
+    `${topic} research paper pdf`,
+    `${topic} latest studies`,
+    `${topic} case study`,
+    `${topic} impact on society`,
+    `${topic} future trends`
+  ];
+
+  phrases.forEach(phrase => {
+    const li = document.createElement("li");
+    li.textContent = phrase;
+    result.appendChild(li);
+  });
+}
+function toggleMode() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typewriter Effect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <style>
+    /* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* LAYOUT */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.box {
+  flex: 1 1 300px;
+  padding: 20px;
+  background: #f4f4f4;
+  border-radius: 8px;
+}
+
+/* IMAGE RESPONSIVE */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* NAVBAR */
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #000;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* TABLET */
+@media (max-width: 900px) {
+  nav ul {
+    justify-content: center;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+
+    /* ===== STYLES ===== */
+    .sty{
+        margin-bottom: 40px;
+
+
+    }
+    header {
+        
+      text-align: center;
+      margin-bottom: 140px;
+      margin: 100px;
+      border:1px solid #334155 ;
+       box-shadow: 0 0 30px rgba(16, 180, 230, 0.5); /* ombre */
+       border-radius: 18px;
+         padding: 80px;
+         background-color: #1e293b;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+
+    pre {
+      font-family: monospace;
+      font-size: 20px;
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .btn:hover {
+      background: #0ea5e9;
+    }
+    ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+li a {
+  display: inline-block;  /* needed for ::after positioning */
+  text-decoration: none;
+  color: #e5e7eb;
+  font-size: 18px;
+  font-weight: bold;
+  position: relative;
+  padding: 5px 0;
+}
+
+/* Hover effect */
+li a:hover {
+  color: rgb(71, 240, 85);
+}
+
+/* Underline for active link */
+li a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: rgb(71, 240, 85);
+}
+
+  </style>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="AITOOL.html">Home</a></li>
+            <li><a href="menu.html">AI Tool</a></li>
+            <li><a href="CONTACT.html">Careers</a></li>
+    </nav>
+
+
+  <header>
+
+    <div class="sty">
+    <h1 id="title"></h1>
+    </div>
+    <div class="sty">
+
+    <pre id="text1"></pre>
+    </div>
+    <div class="sty">
+    <pre id="text2"></pre>
+    </div>
+
+    <button class="btn">join us</button>
+  </header>
+
+  <script>
+    function typeWriter(elementId, text, speed) {
+      let i = 0;
+      function write() {
+        if (i < text.length) {
+          document.getElementById(elementId).textContent += text[i];
+          i++;
+          setTimeout(write, speed);
+        }
+      }
+      write();
+    }
+
+    window.onload = function () {
+      typeWriter("title", "AI Development Tool", 80);
+
+      typeWriter(
+        "text1",
+`Welcome to the AI Development Tool page.
+Here you can find resources and tools
+to help you create and manage AI projects effectively.`,
+        100
+      );
+
+      typeWriter(
+        "text2",
+`Start building intelligent solutions
+with modern AI technologies today.`,
+        150
+      );
+    };
+   
+const links = document.querySelectorAll('ul li a');
+
+links.forEach(link => {
+  link.addEventListener('click', function(e) {
+    // optional, prevents page jump
+    links.forEach(l => l.classList.remove('active')); // remove old
+    this.classList.add('active'); // add underline to clicked
+  });
+});
+
+
+
+const linkss = document.querySelectorAll("nav a");
+const sections = document.querySelectorAll("main section");
+
+links.forEach(link => {
+  link.addEventListener("click", e => {
+   
+    sections.forEach(s => s.style.display = "none");
+    document.getElementById(link.dataset.target).style.display = "block";
+
+    links.forEach(l => l.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+</script>
+
+
+</body>
+</html>
